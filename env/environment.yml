@@ -14,8 +14,5 @@ dependencies:
   - jupyter
   - pip
   - pip:
-      # Only for downloading the input data from the ENTSO-E Transparency
-      # Platform; not needed to run the main pipeline:
-      - entsoe-py==0.7.8
       # Platts mode only (COMMODITY_SOURCE=platts, licensed S&P Global feed):
-      - spgci==0.0.25
+      - spgci==0.0.43

@@ -8,7 +8,7 @@ This repository contains the code behind the manuscript "*Price-setting tipping 
 
 This framework is used to assess a decade of hourly data across EU bidding zones and capture technological marginality across the full generation spectrum, from variable renewables (VRE, i.e. solar and wind power) and hydropower to nuclear and fossil-powered units.
 
-The gained empirical insights can inform energy policy across multiple domains: clarifying the coupling of electricity prices and fossil fuel costs, quantifying the effect of increased VRE generation in displacing fossil fuel price-setters, and illustrating how interconnections affect price-setting.,
+The gained empirical insights can inform energy policy across multiple domains: clarifying the coupling of electricity prices and fossil fuel costs, quantifying the effect of increased VRE generation in displacing fossil fuel price-setters, and illustrating how interconnections affect price-setting.
 
 ## Diagram
 
@@ -32,6 +32,44 @@ The most recent version of the algorithm was written for Python 3.9.
 
 The [env](https://github.com/imartinezn/price-setting/tree/main/env) folder contains a .yml configuration file to install the needed packages to run the code.
 
+
+
+\## Data and demonstration run
+
+Input data series from external providers used in the paper are:
+
+* The ENTSO-E time series of generation, flows, load, and reservoir filling levels per bidding zone can be obtained from https://transparency.entsoe.eu/. These can be re-used under CC-BY 4.0 license ([link](https://transparencyplatform.zendesk.com/hc/en-us/articles/40921911218961-Legal-Terms-and-Conditions)).
+* The ENTSO-E time series of day-ahead price data, which any user can download but which can NOT be re-distributed under CC-BY 4.0 license (Art. 12.1.d EU REG 543/2013),
+* The PLATTS data on commodity prices, which are not open.
+
+We provide "dummy" data on [this Zenodo repository](https://zenodo.org/records/24625875) to allow a demonstration run of the code.
+The repository contains:
+
+* A pre-filled *control\_file.xlsx* (cf. tabs "config" and "paths"),
+* Actual time series of the ENTSO-E generation, flows, load, and reservoir filling data, here re-used under CC-BY 4.0 license,
+* A fabricated (but somewhat realistic) time series of the day-ahead price data (*PRICES\_TIME\_SERIES\_DUMMY.csv*),
+* A fabricated (but somewhat realistic) time series of the commodity price data (*user\_commodity\_file\_dummy.xlsx*).
+
+To perform a demonstration run, the user should do the following:
+
+* Download all files on the Zenodo repository, and place them in a local folder, along with the code *Price\_setting\_publishable.py* and the *environment.yml* file from the [env](https://github.com/imartinezn/price-setting/tree/main/env) folder.
+* Insert these commands in an Anaconda Prompt or terminal:
+``` bash
+cd [path to the local folder]
+conda install environment.yml
+```
+* Once installed, activate the environment:
+``` bash
+conda activate price_setting_env
+```
+* Once activated, execute the code:
+``` bash
+python price_setting_publishable.py
+```
+
+The demonstration run is pre-set to cover only one year of data (2015; tab "config"), which will take around 10 minutes to complete on a normal laptop computer.
+
+The demonstration run will create a new folder named "output" in the parent directory, which will contain one file entitled "results_7step_(...).csv" for each bidding zone in the run (cf. tab "zones" in the control file), containing hourly time series of price-setting technologies plus various diagnostic parameters from the algorithm. (A few other intermediate and diagnostic files are also produced.)
 
 
 ## License
