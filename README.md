@@ -8,15 +8,14 @@ This framework is used to assess a decade of hourly data across EU bidding zones
 
 The gained empirical insights can inform energy policy across multiple domains: clarifying the coupling of electricity prices and fossil fuel costs, quantifying the effect of increased VRE generation in displacing fossil fuel price-setters, and illustrating how interconnections affect price-setting.
 
-## Diagram
+## 2. Logic of the algorithm
 
 Below, a schematic diagram of the logic of the price-setting identifying algorithm is displayed.
 
 # <img src="./diagram/FigSupplA.png" align="right" />
 
 
-
-## 2. Repository contents
+## 3. Repository contents
 
 This price-setting framework comprises one executable Python script, under the control of an Excel-based "control file" and several Excel data input files to support the reading of the user's commodity and price, generation, flows, loads and reservoir level data.
 The repository contains the following files:
@@ -31,7 +30,7 @@ The most recent version of the algorithm was written for Python 3.13.
 The [env](https://github.com/imartinezn/price-setting/tree/main/env) folder contains a .yml configuration file to install the needed packages to run the code.
 
 
-## 3. Data and demonstration run
+## 4. Data and demonstration run
 
 Input data series from external providers used in the paper are:
 
